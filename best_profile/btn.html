@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+          
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+ 
+*{
+    margin: 0;
+    padding: 0;
+    font-family: "poppins", sans-serif;
+}
+#home{
+    width: 100vw;
+    height:100vh;
+    background-color: rgb(14, 14, 14);
+}
+html{
+    scroll-behavior: smooth;
+}
+.nav{
+    position: relative;
+    width: 80vw;
+    height: 8vh;
+    background-color:rgba(240, 248, 255, 0.304);
+    position: fixed;
+    left: 10vw;
+    top: 6vh;
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    border: 3px solid  rgb(4, 247, 230);
+    
+}
+.first-nav{
+    width: 80vw;
+    height: 8vh;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+}
+.left-nav{
+     margin-left: 30px;
+     font-size: 1.6vw; 
+     color:rgb(19, 241, 226);
+     cursor: pointer;
+    }
+    .left-nav:hover{
+        color: #fff;
+    }
+.right-nav{
+    margin-right: 30px;
+    font-size: 18px; 
+       
+}
+.nav-list-first{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+     
+}
+.list-items {
+    margin-left: 50px;  
+}
+.nav-list-first  a{
+    text-decoration: none;
+    color:rgb(4, 247, 230);
+}
+.nav-list-first  a:hover{
+    color: #fff;
+}
+#ham{
+    position: absolute;
+    right: 30px;
+     display: none;
+     cursor: pointer;
+}
+.nav-list-second {
+    display: none;
+}
+@media screen and (max-width:1000px) {
+    .nav-list-first a{
+        display: none;
+    }
+    #ham{
+        
+        display: block;
+    }
+    .left-list{
+           font-size: 19px;
+    }
+    .active-nav{
+    height: 50vh;
+     }
+     .second-nav{
+        width: 100%;
+        height: 30vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+     }
+      
+     .nav-list-second{
+        list-style: none;
+        
+     }
+     .nav-list-second a{
+         
+        text-decoration: none;
+        color: white;
+        font-size: 20px;
+     }
+     .nav-list-second li{
+        margin-top: 30px;
+     }
+      
+     .active-nav-list-second{
+        display: block;
+         display: flex;
+        flex-direction: column;
+        align-items: center;
+     }
+     .left-nav{
+        width: 24px;
+     }
+}
+    </style>
+</head>
+<body>
+    
+     <section id="home">
+        <div class="nav">
+            <div class="first-nav"> 
+           <img src="/best-img/menu-02-stroke-rounded (1).svg" alt="" id="ham">
+            
+            <div class="left-nav">Welcome</div>
+            <div class="right-nav">
+                <ul class="nav-list-first">
+                  <a href=" /best_profile/index.html"> <li class="list-items">Home</li></a>
+                  <a href="#about"> <li class="list-items">About</li></a>
+                  <a href="#skills"> <li class="list-items">Skills</li></a>
+                  <a href="#projects"><li class="list-items">Projects</li></a>
+                  <a href="#contact me"> <li class="list-items">Contact Me</li></a>
+
+                </ul>
+            </div>
+        </div>
+        <div class="second-nav">
+             <ul class="nav-list-second">
+                  <a href=" /best_profile/index.html"> <li class="list-items">Home</li></a>
+                  <a href="#about"> <li class="list-items">About</li></a>
+                  <a href="#skills"> <li class="list-items">Skills</li></a>
+                   <a href="#projects"><li class="list-items">Projects</li></a>
+                  <a href="#contact me"> <li class="list-items">Contact Me</li></a>
+
+                </ul>
+        </div>
+        </div>
+    </section>
+
+   <script>
+       let ham=document.getElementById("ham")
+let nav=document.getElementsByClassName("nav")[0]
+let navlist_second=document.getElementsByClassName("nav-list-second")[0]
+
+ham.addEventListener('click',()=>{
+  nav.classList.toggle("active-nav")
+  navlist_second.classList.toggle("active-nav-list-second")
+
+  if( nav.classList.contains("active-nav")){
+     ham.src="/best-img/cross.svg"
+      
+    
+  }
+  else{
+      ham.src="/best-img/menu-02-stroke-rounded (1).svg"
+  }
+})
+    
+    </script>
+</body>
+</html>

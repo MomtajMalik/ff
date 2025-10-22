@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha512-DxV+EoADOkOygM4IR9yXP8Sb2qwgidEmeqAEmDKIOfPRQZOWbXCzLC6vjbZyy0vPisbH2SyW27+ddLVCN+OMzQ==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        body{
+            background: grey;
+        }
+        .container{
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            gap: 50px;
+        }
+        .arr-left{
+            font-size: 50px;
+            cursor: pointer;
+        }
+        .arr-right{
+            font-size: 50px;
+            cursor: pointer;
+        }
+        .frame{
+           width: 800px;
+           height: 300px;
+          overflow: hidden;
+          box-shadow: -1px 1px 10px 10px rgba(0,0,0,0.5);
+          
+        }
+
+        .slider{
+             
+             display:flex;
+            transition: all 1s ease;
+            
+        }
+        .image{
+            width: 100%; 
+             height: 100%;
+             object-fit: cover;
+        }
+
+ 
+    </style>
+</head>
+<body>
+     <div class="container">
+          <i class="fa-solid fa-arrow-left arr-left"></i>
+          <div class="frame">
+            <div class="slider">
+                <img src="/jun/slider-005.jpg" alt="" class="image">
+                <img src="/jun/slider-03.jpg" alt="" class="image">
+                <img src="/jun/slider-04.jpg" alt="" class="image">
+                <img src="/jun/slider-05.jpg" alt="" class="image">
+               
+            </div>
+          </div>
+          <i class="fa-solid fa-arrow-right arr-right"></i>
+     </div> 
+</body>
+<script>
+
+    const left =document.querySelector('.arr-left');
+     const right =document.querySelector('.arr-right');
+      const slider =document.querySelector('.slider');
+      
+        let images = document.querySelectorAll('.image');
+        let sliderNumber =1;
+        let length =images.length;
+         
+        const nextSlider = ()=>{
+              slider.style.transform = `translateX(-${sliderNumber*100}%)`;
+                  sliderNumber++;
+        }
+           
+        const preSlider = ()=>{
+              slider.style.transform = `translateX(-${(sliderNumber-2)*100}%)`;
+                  sliderNumber--;
+        }
+
+        const getSlider = ()=>{
+                 slider.style.transform = `translateX(0px)`;
+                sliderNumber = 1;
+        }
+        const lastSlider = ()=>{
+                 slider.style.transform = `translateX(-${(length-1)*100}%)`;
+                sliderNumber = length;
+        }
+
+        right.addEventListener('click', () => {
+
+        sliderNumber <length ? nextSlider() : getSlider();
+                
+      });
+
+          left.addEventListener('click', () => {
+
+        sliderNumber >1 ? preSlider() : lastSlider();
+                
+      });
+</script>
+</html>

@@ -1,0 +1,24 @@
+*{
+    margin: 0px;
+    padding: 0px;
+    
+}
+ 
+ .navbar{
+    height: 60px;
+    background-color: #0f1111;
+    color: white;
+ }
+ .nav-logo{
+    height: 50px;
+    width: 100px;
+ }
+ .logo{
+     background-image: url( "/img/amazon_logo.png");
+     background-size: cove;
+    height: 50px;
+    width: 100%;
+ }
+
+  
+  
